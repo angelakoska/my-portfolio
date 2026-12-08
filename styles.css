@@ -63,7 +63,9 @@ section > :last-child { margin-bottom: 0; }
   .portrait { position: absolute; right: 32px; top: 32px; width: 216px; height: calc(100% - 64px); margin: 0; }
   .portrait img { width: 100%; height: 100%; object-fit: contain; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  section[aria-labelledby='story-heading'] { grid-column: 1 / -1; }
+  section[aria-labelledby='story-heading'],
+section[aria-labelledby='resume-heading'] {
+  grid-column: 1 / -1;
 }
 /* Desktop: three project columns and roomier composition. */
 @media (min-width: 1100px) {
