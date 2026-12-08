@@ -35,8 +35,8 @@ About: personal story and education; relevant experience; résumé; contact area
 Shared navigation and footer appear on every page. Mobile layouts stack content and allow navigation to wrap.
 
 ## Open and review
-1. Extract the ZIP.
-2. Open `index.html` in a browser.
+1. Visit the live site at https://angelakoska.github.io/my-portfolio/ or download the repository ZIP.
+2. If using the ZIP, extract it and open `index.html` in a browser.
 3. Follow navigation to Projects & Work and About & Contact.
 4. View `wireframe.png` for the planned styled layout.
 
@@ -134,3 +134,70 @@ The About & Contact page includes associated labels, a fieldset and legend, requ
 - Existing code checks include unique IDs, valid ARIA references, form labels, JavaScript syntax, and validation behavior for empty, invalid, corrected, valid, and maximum-length entries.
 - Earlier responsive checks covered 320px, 768px, and 1200px; screen-reader testing is not claimed.
 - WAVE is an automated audit and does not by itself establish complete accessibility compliance.
+
+
+## Final capstone — December 2026
+
+**Live portfolio:** https://angelakoska.github.io/my-portfolio/  
+**Repository:** https://github.com/angelakoska/my-portfolio
+
+### Required pages and content
+
+- **Home — `index.html`:** IT student introduction, leadership and technical skills, portrait, Microsoft Office Specialist certification, and featured portfolio project.
+- **Projects & Work — `projects.html`:** Portfolio build, interactive JavaScript homework website, and responsive/accessibility work, with links to source code and live demonstrations.
+- **About & Contact — `about.html`:** Education, professional background, downloadable résumé, GitHub profile, and a practice contact form.
+
+These are three separate HTML pages with semantic sections, descriptive page titles, one top-level heading per page, consistent navigation, and working relative links in the source.
+
+### Responsive layout
+
+`styles.css` uses a mobile-first approach, Flexbox navigation, CSS Grid for the page and projects, and media queries at **768px** and **1100px**. Mobile navigation uses a toggle at viewport widths **767px and below**. The earlier responsive review covered **320px, 768px, and 1200px**. Before the showcase, recheck all three live pages at those widths in browser DevTools and confirm no horizontal overflow or clipped content.
+
+### Accessibility
+
+- The November 14, 2026 WAVE report recorded **zero errors and zero contrast errors** on each of the three pages. These are historical results, not a claim of a new December audit.
+- Earlier WebAIM Contrast Checker findings and the measured color pairs are documented in the Milestone 3 section above.
+- The pages include a skip link, keyboard focus styles, text alternatives for images, accessible navigation, and headings in sequence.
+- The contact form uses associated labels, a `fieldset` and `legend`, linked error messages, `aria-invalid`, a live status message, and focus on the first invalid field. It validates locally and **does not send messages**.
+- A fresh WAVE scan and keyboard/contrast check of the deployed pages should be completed before submission to verify the updated site. Automated tools cannot replace manual accessibility review.
+
+### JavaScript interaction evidence
+
+1. **DOM interaction:** `menu.js` uses `querySelector`, `addEventListener('click')`, `aria-expanded`, and the `hidden` property to open and close the mobile navigation. A keyboard user can activate the native button with Enter or Space.
+2. **Form validation:** `contact.js` prevents submission with `event.preventDefault()`, checks required fields and email format, displays inline errors, updates `aria-invalid`, clears errors as inputs are corrected, and moves focus to the first invalid field. Keyboard users can navigate and submit normally.
+3. **Additional API feature:** `github-profile.js` fetches public GitHub profile data, renders it with DOM elements, and displays an understandable fallback message on network failure.
+
+The separate [interactive JavaScript practice page](https://angelakoska.github.io/my-first-webpage/) additionally demonstrates live text updates and a dynamic add/remove list.
+
+### File structure
+
+```text
+my-portfolio/
+├── index.html
+├── projects.html
+├── about.html
+├── styles.css
+├── menu.js
+├── contact.js
+├── github-profile.js
+├── assets/
+│   ├── angela-koska-headshot.webp
+│   ├── microsoft-office-specialist-associate.webp
+│   └── Angela_Koska_Resume_Nov2026.pdf
+├── README.md
+└── SHOWCASE.md
+```
+
+The site keeps HTML, shared CSS, separate JavaScript behavior, and downloadable/image assets clearly named. All required pages and their referenced local files are present in the repository.
+
+### Final manual submission checks
+
+- [ ] Open Home, Projects & Work, and About & Contact from the live GitHub Pages URL and verify every navigation and project link.
+- [ ] Test each live page in DevTools at 320px, 768px, and 1200px; check for clipping and horizontal scrolling.
+- [ ] Re-run WAVE on each live page and save screenshots showing zero errors; recheck relevant text/background pairs for WCAG AA.
+- [ ] Tab through the navigation and links; at mobile width open/close the menu with Enter and Space.
+- [ ] Submit the contact form empty and with invalid email; verify inline errors and correction behavior; confirm a valid submission clearly says it was **not** sent.
+- [ ] Verify the GitHub profile loads, or shows the expected fallback if the API is unavailable.
+- [ ] Practice the 2–3 minute walkthrough in `SHOWCASE.md`.
+
+**Showcase:** Present the purpose of the three-page site, demonstrate the mobile menu and contact form, describe the challenge of making the experience responsive and accessible, and highlight the completed portfolio as work you're proud of.
