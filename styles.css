@@ -67,6 +67,7 @@ section > :last-child { margin-bottom: 0; }
 section[aria-labelledby='resume-heading'] {
   grid-column: 1 / -1;
 }
+}
 /* Desktop: three project columns and roomier composition. */
 @media (min-width: 1100px) {
   #main-content { padding-top: 56px; }
